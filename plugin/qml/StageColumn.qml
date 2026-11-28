@@ -173,10 +173,10 @@ PanelWindow {
     border.color: Color.accent
     clip: true
 
-    ScreencopyView {
+    StagePreview {
       anchors.fill: parent
       anchors.margins: parent.border.width
-      captureSource: window.ghostHere ? stage.dragToplevel.wayland : null
+      source: window.ghostHere ? stage.dragToplevel.wayland : null
       live: window.ghostHere
     }
   }
@@ -253,11 +253,11 @@ PanelWindow {
             border.color: mouse.containsMouse ? Color.accent : Color.muted
             clip: true
 
-            ScreencopyView {
+            StagePreview {
               id: preview
               anchors.fill: parent
               anchors.margins: frame.border.width
-              captureSource: card.toplevel ? card.toplevel.wayland : null
+              source: card.toplevel ? card.toplevel.wayland : null
               live: card.inView && !mouse.dragging
             }
           }

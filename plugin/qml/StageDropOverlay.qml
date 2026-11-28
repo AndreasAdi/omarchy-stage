@@ -63,10 +63,10 @@ PanelWindow {
     border.color: Color.accent
     clip: true
 
-    ScreencopyView {
+    StagePreview {
       anchors.fill: parent
       anchors.margins: parent.border.width
-      captureSource: overlay.active ? stage.dragToplevel.wayland : null
+      source: overlay.active ? stage.dragToplevel.wayland : null
       live: overlay.active
     }
   }
